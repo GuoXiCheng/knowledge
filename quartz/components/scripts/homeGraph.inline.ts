@@ -13,6 +13,7 @@ import {
   type SimulationNodeDatum,
 } from "d3"
 import { simplifySlug, type FullSlug } from "../../util/path"
+import { forceSeparateComponents } from "../graphLayout"
 import { homeGraphData } from "../homeGraphData"
 import type { ContentDetails } from "../../plugins/types"
 
@@ -99,14 +100,20 @@ function renderGraph(
           .id((node) => node.id)
           .distance(120),
       )
-      .on("tick", () => {
-        lines
-          .attr("x1", (link) => (link.source as GraphNode).x ?? 0)
-          .attr("y1", (link) => (link.source as GraphNode).y ?? 0)
-          .attr("x2", (link) => (link.target as GraphNode).x ?? 0)
-          .attr("y2", (link) => (link.target as GraphNode).y ?? 0)
-        labels.attr("transform", (node) => `translate(${node.x ?? 0},${node.y ?? 0})`)
-      })
+    if (current === undefined) {
+      simulation.force(
+        "component-separation",
+        forceSeparateComponents<GraphNode, GraphLink>(links, radii),
+      )
+    }
+    simulation.on("tick", () => {
+      lines
+        .attr("x1", (link) => (link.source as GraphNode).x ?? 0)
+        .attr("y1", (link) => (link.source as GraphNode).y ?? 0)
+        .attr("x2", (link) => (link.target as GraphNode).x ?? 0)
+        .attr("y2", (link) => (link.target as GraphNode).y ?? 0)
+      labels.attr("transform", (node) => `translate(${node.x ?? 0},${node.y ?? 0})`)
+    })
 
     labels.call(
       drag<SVGAElement, GraphNode>()
