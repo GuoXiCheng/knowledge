@@ -588,7 +588,7 @@ pre {
       &::before {
         content: counter(line);
         counter-increment: line;
-        width: 1rem;
+        width: 2rem;
         margin-right: 1rem;
         display: inline-block;
         text-align: right;
