@@ -4,3 +4,17 @@
 main.center > hr {
   display: none;
 }
+
+.sidebar.left .explorer .folder-container {
+  align-items: center;
+
+  .folder-button,
+  .folder-title {
+    line-height: 1.25rem;
+  }
+
+  a.folder-button,
+  .folder-title {
+    display: block;
+  }
+}
